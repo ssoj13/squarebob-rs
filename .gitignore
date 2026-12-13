@@ -5,6 +5,8 @@ target/
 .planning
 .omc
 .claude
+.agents
+.omh
 .env
 .log
 *.log
