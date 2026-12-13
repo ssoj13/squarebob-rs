@@ -6,6 +6,9 @@ preserve behaviour are summarised at the end of each sprint section.
 Format inspired by [Keep a Changelog](https://keepachangelog.com/) but
 adapted for a single-developer workflow that batches by sprint.
 
+## 2026-12-13 — `egui-widgets-rs@ca2de74` `UiDensity` SSOT & `VideoSettings::exv_opts` (`e0bec95`)
+- **Synced** `sl-config` and `sl-viewport` to `egui-widgets-rs@ca2de74` (unified `UiDensity` + `AttrMetrics` SSOT), wired `exv_opts: catalog::ExvOptions::default()` on `VideoSettings` in `crates/media-encoder/src/dialogs/encode/video.rs`, and refreshed `squarebob.exe`.
+
 ## 2026-11-08 — Non-blocking PT background shader compilation (`render-rs@5eeebc2`) & readback reserve fix
 - **Fixed** the 46.74-second UI-thread startup freeze on first PT dispatch (`plan19.md`): upgraded to `render-rs@5eeebc2` where `PathTraceCompute` compiles specialized `bvh_traverse` variants asynchronously on a retained background worker (`PendingPipelineJob`, `pt-pipeline-compile`) while folding constant `override` branches in Naga (`46.74s -> 21.82s` cold, `17ms` warm disk cache).
 - **Added** `Renderer3D::{pt_is_preparing_pipeline, pt_preparing_pipeline_elapsed, wait_for_pt_pipeline}`, viewport/status-bar shader compilation progress indicators (`src/app/treemap_view.rs`, `src/app/status_bar.rs`), `--screenshot` preparation gating (`src/app/screenshot.rs`), `pt_auto_spp` / `static_converged` preparation guards (`crates/render-3d/src/pt/megakernel/render.rs`), and synchronous CLI/CPU readback waiting (`PtOutput::CpuReadback`, `src/cli_test.rs`).

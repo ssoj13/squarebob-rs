@@ -296,3 +296,7 @@ Implemented [PLAN.md](PLAN.md) across `render-rs@35e38da` and `squarebob-rs`:
 
 - Removed pre-OIDN luminance clamping (`pt_oidn_clamp`, `pt_oidn_adaptive_clamp`, `pt_oidn_nan_protect`) across `crates/render-shared`, `src/app/settings/denoiser.rs`, `src/app/treemap_view.rs`, and `examples/oidn_highlight_probe.rs` while preserving serde ignore-unknown-fields compatibility for legacy `app.ron` / `presets.json` files, and wired automatic `Primaries::{AcesCg, Rec709}` from `options.color_pipeline.uses_acescg_primaries()`.
 - Replaced the 1D per-channel Narkowicz (`2.51`) curve in both `crates/render-3d/shaders/pt_blit.wgsl` (`aces_filmic` / `aces_rrt_fit`) and `crates/media-encoder/src/frame.rs` (`tonemap_rgb` / `FrameConversion::tonemap`) with Stephen Hill's canonical 3x3 matrix ACES RRT+ODT Fit so bright saturated highlights desaturate smoothly toward white without Notorious Six plaques.
+
+## `egui-widgets-rs@ca2de74` & `VideoSettings::exv_opts` — 2026-12-13 (`e0bec95`)
+
+- Synced `sl-config` and `sl-viewport` in `Cargo.lock` to `egui-widgets-rs@ca2de74` (unified `UiDensity` + `AttrMetrics` SSOT), wired `exv_opts: catalog::ExvOptions::default()` on `VideoSettings` in `crates/media-encoder/src/dialogs/encode/video.rs`, and refreshed `squarebob.exe`.
