@@ -135,7 +135,7 @@ pt-cuda = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "main" }
 render-env = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "main", default-features = false }
 render-settings = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "main" }
 bvh-gpu = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "main" }
-gpu-mem = { package = "gpu-info-rs", version = "0.1.1", features = ["wgpu"] }
+gpu-mem = { package = "gpu-info-rs", version = "0.1.7", features = ["wgpu"] }
 media-encoder = { path = "crates/media-encoder" }
 standard-surface = { git = "ssh://git@github.com/ssoj13/render-rs.git", branch = "main" }
 squarebob-widgets = { path = "crates/squarebob-widgets" }
